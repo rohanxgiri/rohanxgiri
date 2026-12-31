@@ -1,0 +1,17 @@
+name: Update CommitCity
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "47 18 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  skyline:
+    uses: rohanxgiri/commitcity/.github/workflows/generate.yml@a754b6c797251adf2a19d3e154a20a12af8dbcb5 # v1.0.0-rc.1
+    with:
+      theme: auto
+      days: 30
+      animation: true
