@@ -3,15 +3,17 @@ name: Update CommitCity
 on:
   workflow_dispatch:
   schedule:
-    - cron: "47 18 * * *"
+    # 00:07, 06:07, 12:07 and 18:07 in India. GitHub may start runs late.
+    - cron: "37 */6 * * *"
 
 permissions:
   contents: write
 
 jobs:
   skyline:
-    uses: rohanxgiri/commitcity/.github/workflows/generate.yml@a754b6c797251adf2a19d3e154a20a12af8dbcb5 # v1.0.0-rc.1
+    uses: rohanxgiri/commitcity/.github/workflows/generate.yml@e862f39962dbab7bf98e7533bc5e707c0f9b631e # 1.0.0 candidate
     with:
       theme: auto
       days: 30
+      timezone: Asia/Kolkata
       animation: true
